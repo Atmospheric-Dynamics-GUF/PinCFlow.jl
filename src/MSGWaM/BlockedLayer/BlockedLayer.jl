@@ -21,7 +21,6 @@ using ...Types
 
 include("blocked_fraction.jl")
 include("compute_blocked_layer!.jl")
-include("compute_elevation_difference.jl")
 include("compute_orographic_flow.jl")
 include("compute_slope.jl")
 include("include_blocked_flow_drag!.jl")

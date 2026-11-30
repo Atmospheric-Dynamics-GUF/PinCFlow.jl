@@ -9,7 +9,7 @@ compute_grid!(
 )::Integer
 ```
 
-Compute the resolved and unresolved topography, Jacobian, metric-tensor elements, physical layers, and minimum layer depth in `grid` and return the number of changes in the resolved topography.
+Compute the resolved and unresolved topography, Jacobian, metric-tensor elements, physical layers, and minimum layer depth in `grid` (the fields `hb`, `hmax`, `hw`, `kh`, `lh`, `jac`, `met13`, `met23`, `met33`, `zctilde`, `zc`, and `dzcmin` of `grid`) and return the number of changes in the resolved topography.
 
 The Jacobian reads
 
@@ -81,6 +81,7 @@ function compute_grid! end
         kh,
         lh,
         hw,
+        hmax,
         jac,
         met13,
         met23,
@@ -104,6 +105,11 @@ function compute_grid! end
 
     # Compute the unresolved topography.
     if wkb_mode !== :NoWKB
+        @fuse for j in j0:j1, i in i0:i1
+            hmax[i, j] =
+                unresolved_peaks(x[i] * lref, y[j] * lref, t * tref) / lref
+        end
+
         @fuse for j in j0:j1, i in i0:i1, alpha in 1:wave_modes
             (khdim, lhdim, hwdim) =
                 unresolved_topography(alpha, x[i] * lref, y[j] * lref, t * tref)

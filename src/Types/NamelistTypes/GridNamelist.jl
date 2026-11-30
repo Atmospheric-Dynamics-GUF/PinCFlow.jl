@@ -9,6 +9,7 @@ Namelist for parameters describing the grid.
 GridNamelist(;
     vertical_grid_stretching::Function = zhat -> zhat,
     resolved_topography::Function = (x, y, t) -> 0.0,
+    unresolved_peaks::Function = (x, y, t) -> 0.0,
     unresolved_topography::Function = (alpha, x, y, t) -> (0.0, 0.0, 0.0),
 )::GridNamelist
 ```
@@ -23,11 +24,14 @@ The topography (both its resolved part and its unresolved part) may have a time 
 
   - `resolved_topography::FunctionWrapper{Float64, NTuple{2, Float64}}`: Function that returns the resolved topography at a specified horizontal position and time.
 
+  - `unresolved_peaks::FunctionWrapper{Float64, NTuple{3, Float64}}`: Function that returns the highest (unresolved) peak of the full topography at a specified horizontal position and time.
+
   - `unresolved_topography::FunctionWrapper{NTuple{3, Float64}, Tuple{Int, Float64, Float64}}`: Function that returns a specified spectral mode of the unresolved topography at a specified horizontal position and time.
 """
 struct GridNamelist
     vertical_grid_stretching::FunctionWrapper{Float64, Tuple{Float64}}
     resolved_topography::FunctionWrapper{Float64, NTuple{3, Float64}}
+    unresolved_peaks::FunctionWrapper{Float64, NTuple{3, Float64}}
     unresolved_topography::FunctionWrapper{
         NTuple{3, Float64},
         Tuple{Int, Float64, Float64, Float64},
@@ -37,11 +41,13 @@ end
 function GridNamelist(;
     vertical_grid_stretching::Function = zhat -> zhat,
     resolved_topography::Function = (x, y, t) -> 0.0,
+    unresolved_peaks::Function = (x, y, t) -> 0.0,
     unresolved_topography::Function = (alpha, x, y, t) -> (0.0, 0.0, 0.0),
 )::GridNamelist
     GridNamelist(
         vertical_grid_stretching,
         resolved_topography,
+        unresolved_peaks,
         unresolved_topography,
     )
 end

@@ -18,7 +18,7 @@ The blocked-layer depth is given by
 \\Delta z_\\mathrm{B} = 2 \\Delta h \\max \\left(0, \\frac{\\mathrm{Lo} - C}{\\mathrm{Lo}}\\right),
 ```
 
-where ``\\mathrm{Lo} = N_h \\Delta h \\left|\\boldsymbol{k}_h\\right| / \\left|\\boldsymbol{k}_h \\cdot \\boldsymbol{u}_h\\right|`` represents the Long number (with ``\\Delta h`` computed by `compute_elevation_difference` and ``\\boldsymbol{k}_h`` computed by `compute_slope`) and ``C`` the Long-number threshold (`state.namelists.wkb.long_threshold`). The corresponding ratio between the effective and total mountain-wave amplitudes is given by
+where ``\\mathrm{Lo} = N_h \\Delta h \\left|\\boldsymbol{k}_h\\right| / \\left|\\boldsymbol{k}_h \\cdot \\boldsymbol{u}_h\\right|`` represents the Long number (with ``\\Delta h = h_{\\max} - h_\\mathm{b}`` and ``\\boldsymbol{k}_h`` computed by `compute_slope`) and ``C`` the Long-number threshold (`state.namelists.wkb.long_threshold`). The corresponding ratio between the effective and total mountain-wave amplitudes is given by
 
 ```math
 r \\left(\\Delta z_\\mathrm{B}\\right) = 1 - B \\frac{\\Delta z_\\mathrm{B}}{2 \\Delta h},
@@ -42,8 +42,6 @@ with ``B`` regulating how much of the blocked layer contributes to the amplitude
 
 # See also
 
-  - [`PinCFlow.MSGWaM.BlockedLayer.compute_elevation_difference`](@ref)
-
   - [`PinCFlow.MSGWaM.BlockedLayer.compute_slope`](@ref)
 """
 function compute_blocked_layer! end
@@ -58,10 +56,10 @@ function compute_blocked_layer! end
 )::AbstractFloat
     (; blocking, long_threshold, reduction_coefficient) = state.namelists.wkb
     (; k0) = state.domain
-    (; zctilde) = state.grid
+    (; hb, hmax, zctilde) = state.grid
     (; deltazb) = state.wkb
 
-    deltah = compute_elevation_difference(state, i, j)
+    deltah = hmax[i, j] - hb[i, j]
 
     if blocking && deltah > 0
         kh = compute_slope(state, i, j)

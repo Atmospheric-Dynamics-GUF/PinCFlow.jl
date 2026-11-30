@@ -82,6 +82,8 @@ Topography:
 
   - `hb::C`: Resolved surface topography.
 
+  - `hmax::C`: Highest (unresolved) peaks of the full surface topography.
+
   - `hw::D`: Spectrum of the unresolved surface topography.
 
   - `kh::D`: Zonal wavenumbers of the spectrum.
@@ -158,6 +160,7 @@ struct Grid{
 
     # Topography.
     hb::C
+    hmax::C
     hw::D
     kh::D
     lh::D
@@ -255,6 +258,7 @@ end
         zs,
         ztildes,
         zeros(nxx, nyy),
+        wkb_mode === :NoWKB ? zeros(0, 0) : zeros(nxx, nyy),
         (
             wkb_mode === :NoWKB ? zeros(0, 0, 0) : zeros(wave_modes, nxx, nyy) for i in 1:3
         )...,
