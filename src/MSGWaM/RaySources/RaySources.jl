@@ -24,6 +24,7 @@ using ...Types
 
 include("activate_orographic_source!.jl")
 include("apply_elastic_mode_selection!.jl")
+include("compute_orographic_flow.jl")
 include("compute_orographic_modes!.jl")
 
 export activate_orographic_source!, compute_orographic_modes!
