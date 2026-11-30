@@ -758,9 +758,9 @@ The `Examples` module contains another module called `WavePacketTools`, which pr
     (; lref) = state.constants
     (; grid) = state
 
-    i = argmin(abs.(x .- grid.x .* lref))
-    j = argmin(abs.(y .- grid.y .* lref))
-    k = argmin(abs.(z .- grid.zc[i, j, :] .* lref))
+    i = argmin(@fuse abs(x - grid.x * lref))
+    j = argmin(@fuse abs(y - grid.y * lref))
+    k = argmin(@fuse abs(z - grid.zc[i, j, :] * lref))
 
     CartesianIndex(i, j, k)
 end
@@ -774,7 +774,7 @@ end
     (; atmosphere) = state
     (; rhoref) = state.constants
 
-    atmosphere.rhobar[ijk(state, x, y, z)] .* rhoref
+    atmosphere.rhobar[ijk(state, x, y, z)] * rhoref
 end
 
 ```
@@ -786,7 +786,7 @@ end
     (; atmosphere) = state
     (; thetaref) = state.constants
 
-    atmosphere.thetabar[ijk(state, x, y, z)] .* thetaref
+    atmosphere.thetabar[ijk(state, x, y, z)] * thetaref
 end
 
 ```
@@ -798,7 +798,7 @@ end
     (; atmosphere) = state
     (; tref) = state.constants
 
-    atmosphere.n2[ijk(state, x, y, z)] ./ tref .^ 2
+    atmosphere.n2[ijk(state, x, y, z)] / tref^2
 end
 
 ```
