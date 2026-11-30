@@ -65,7 +65,8 @@ function compute_grid! end
 )::Integer
     (; nbz) = namelists.domain
     (; wave_modes, wkb_mode) = namelists.wkb
-    (; resolved_topography, unresolved_topography) = namelists.grid
+    (; resolved_topography, unresolved_peaks, unresolved_topography) =
+        namelists.grid
     (; nxx, nyy, nzz, i0, i1, j0, j1, ko, comm) = domain
     (; lref, tref) = constants
     (;
