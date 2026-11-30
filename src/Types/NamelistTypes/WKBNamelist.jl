@@ -35,6 +35,7 @@ WKBNamelist(;
     long_threshold::Real = 2.5E-1,
     drag_coefficient::Real = 1.0E+0,
     reduction_coefficient::Real = 1.0E+0,
+    orographic_weight_exponent::Real = 1.0E+0,
     wave_modes::Integer = 1,
     initial_wave_field::Function = (alpha, x, y, z) ->
         (0.0, 0.0, 0.0, 0.0, 0.0),
@@ -107,6 +108,8 @@ Construct a `WKBNamelist` instance with the given keyword arguments as propertie
 
   - `reduction_coefficient::Float64`: Dimensionless coefficient that regulates how much of the blocked layer contributes to a reduction of the wave amplitude.
 
+  - `orographic_weight_exponent::Float64`: Exponent applied to orographic wave amplitudes in the weighted-average calculation of a single orographic wave vector for the blocked-flow drag.
+
   - `wave_modes::Int`: Number of wave modes per grid cell.
 
   - `initial_wave_field::FunctionWrapper{NTuple{5, Float64}, Tuple{Int, Float64, Float64, Float64}}`: Function used to set the initial wavenumbers, intrinsic frequency and wave-action density of each wave mode.
@@ -161,6 +164,7 @@ struct WKBNamelist
     long_threshold::Float64
     drag_coefficient::Float64
     reduction_coefficient::Float64
+    orographic_weight_exponent::Float64
     wave_modes::Int
     initial_wave_field::FunctionWrapper{
         NTuple{5, Float64},
@@ -203,6 +207,7 @@ function WKBNamelist(;
     long_threshold::Real = 2.5E-1,
     drag_coefficient::Real = 1.0E+0,
     reduction_coefficient::Real = 1.0E+0,
+    orographic_weight_exponent::Real = 1.0E+0,
     wave_modes::Integer = 1,
     initial_wave_field::Function = (alpha, x, y, z) ->
         (0.0, 0.0, 0.0, 0.0, 0.0),
@@ -242,6 +247,7 @@ function WKBNamelist(;
         Float64(long_threshold),
         Float64(drag_coefficient),
         Float64(reduction_coefficient),
+        Float64(orographic_weight_exponent),
         Int(wave_modes),
         initial_wave_field,
         elastic_mode_selection,
