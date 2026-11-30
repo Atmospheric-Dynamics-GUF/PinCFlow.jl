@@ -11,7 +11,7 @@ The blocked-flow drag is given by
 \\left(\\frac{\\partial \\boldsymbol{u}_\\mathrm{b}}{\\partial t}\\right)_\\mathrm{B} = - D \\frac{\\left|\\boldsymbol{k}_h\\right| \\left|\\boldsymbol{u}_\\mathrm{p}\\right|}{2 \\pi} \\boldsymbol{u}_\\mathrm{p},
 ```
 
-where ``\\boldsymbol{u}_\\mathrm{b} = \\left(u_\\mathrm{b}, v_\\mathrm{b}, 0\\right)^\\mathrm{T}`` is the resolved horizontal wind, ``D`` is a dimensionless drag coefficient (represented by `state.namelists.wkb.drag_coefficient`), ``\\boldsymbol{k}_h`` is the local slope (computed by `compute_slope`), and
+where ``\\boldsymbol{u}_\\mathrm{b} = \\left(u_\\mathrm{b}, v_\\mathrm{b}, 0\\right)^\\mathrm{T}`` is the resolved horizontal wind, ``D`` is a dimensionless drag coefficient (represented by `state.namelists.wkb.drag_coefficient`), ``\\boldsymbol{k}_h`` is the local slope (computed by `orographic_wave_vector`), and
 
 ```math
 \\boldsymbol{u}_\\mathrm{p} = \\frac{\\left(\\boldsymbol{u}_\\mathrm{b} \\cdot \\boldsymbol{k}_h\\right) \\boldsymbol{k}_h}{\\left|\\boldsymbol{k}_h\\right|^2}
@@ -27,7 +27,7 @@ is the projection of ``\\boldsymbol{u}_\\mathrm{b}`` onto ``\\boldsymbol{k}_h``.
 
   - [`PinCFlow.MSGWaM.BlockedLayer.blocked_fraction`](@ref)
 
-  - [`PinCFlow.MSGWaM.BlockedLayer.compute_slope`](@ref)
+  - [`PinCFlow.MSGWaM.BlockedLayer.orographic_wave_vector`](@ref)
 """
 function include_blocked_flow_drag! end
 
@@ -49,7 +49,7 @@ function include_blocked_flow_drag! end
 
         bf <= 0 && continue
 
-        (kh, lh) = compute_slope(state, i, j)
+        (kh, lh) = orographic_wave_vector(state, i, j)
 
         projection =
             (

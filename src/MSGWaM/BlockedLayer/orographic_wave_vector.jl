@@ -1,6 +1,6 @@
 """
 ```julia
-compute_slope(state::State, i::Integer, j::Integer)::NTuple{2, <:AbstractFloat}
+orographic_wave_vector(state::State, i::Integer, j::Integer)::NTuple{2, <:AbstractFloat}
 ```
 
 Return ``\\boldsymbol{k}_h = \\left(\\sum_\\alpha \\left|h_{\\mathrm{w}, \\alpha}\\right| \\boldsymbol{k}_{h, \\alpha}\\right) / \\left(\\sum_\\alpha \\left|h_{\\mathrm{w}, \\alpha}\\right|\\right)`` as an approximation of the local slope of the true orography.
@@ -13,9 +13,9 @@ Return ``\\boldsymbol{k}_h = \\left(\\sum_\\alpha \\left|h_{\\mathrm{w}, \\alpha
 
   - `j`: Meridional grid index.
 """
-function compute_slope end
+function orographic_wave_vector end
 
-@ivy function compute_slope(
+@ivy function orographic_wave_vector(
     state::State,
     i::Integer,
     j::Integer,
