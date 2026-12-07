@@ -225,13 +225,6 @@ function WKB(
         # Set the total number of bins.
         bins = k_bins * l_bins * m_bins
 
-        # Check if the number of bins is large enough.
-        if bins < n_sfc
-            error(
-                "k_bins * l_bins * m_bins must not be smaller than nrx * nrk * nry * nrl * nrz * nrm * wave_modes",
-            )
-        end
-
         # Determine the work size of the ray-volume array.
         nray_wrk = vertical_multiplication_factor * bins
         y_size > 1 && (nray_wrk *= 2)
