@@ -266,33 +266,35 @@ function interpolate_mean_flow end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -385,33 +387,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -493,33 +497,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -660,33 +666,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -774,33 +782,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -941,33 +951,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -1050,33 +1062,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -1164,33 +1178,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -1278,33 +1294,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -1391,33 +1409,35 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end
 
 @ivy function interpolate_mean_flow(
@@ -1500,31 +1520,33 @@ end
 
     # Interpolate.
     phi = interpolate(
-        state;
-        philbd,
-        philbu,
-        philfd,
-        philfu,
-        phirbd,
-        phirbu,
-        phirfd,
-        phirfu,
-        zlbd,
-        zlbu,
-        zlfd,
-        zlfu,
-        zrbd,
-        zrbu,
-        zrfd,
-        zrfu,
-        zlc,
-        yb,
-        yf,
-        ylc,
-        xl,
-        xr,
-        xlc,
+        state,
+        (;
+            philbd,
+            philbu,
+            philfd,
+            philfu,
+            phirbd,
+            phirbu,
+            phirfd,
+            phirfu,
+            zlbd,
+            zlbu,
+            zlfd,
+            zlfu,
+            zrbd,
+            zrbu,
+            zrfd,
+            zrfu,
+            zlc,
+            yb,
+            yf,
+            ylc,
+            xl,
+            xr,
+            xlc,
+        ),
     )
 
-    return phi
+    phi
 end

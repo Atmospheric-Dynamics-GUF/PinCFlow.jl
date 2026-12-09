@@ -1,6 +1,6 @@
 """
 ```julia
-apply_saturation_scheme!(state::State, dt::AbstractFloat)
+apply_saturation_scheme!(state::State, dt::AbstractFloat)::Nothing
 ```
 
 Apply the saturation scheme by dispatching to a WKB-mode-specific method.
@@ -10,7 +10,7 @@ apply_saturation_scheme!(
     state::State,
     dt::AbstractFloat,
     wkb_mode::Union{Val{:NoWKB}, Val{:SteadyState}},
-)
+)::Nothing
 ```
 
 Return for configurations without WKB / with steady-state WKB.
@@ -22,7 +22,7 @@ apply_saturation_scheme!(
     state::State,
     dt::AbstractFloat,
     wkb_mode::Union{Val{:SingleColumn}, Val{:MultiColumn}},
-)
+)::Nothing
 ```
 
 Apply the saturation scheme.
@@ -65,34 +65,35 @@ is such that wave action is reduced exactly to the saturation threshold. The two
 """
 function apply_saturation_scheme! end
 
-function apply_saturation_scheme!(state::State, dt::AbstractFloat)
+function apply_saturation_scheme!(state::State, dt::AbstractFloat)::Nothing
     (; wkb_mode) = state.namelists.wkb
     @dispatch_wkb_mode apply_saturation_scheme!(state, dt, Val(wkb_mode))
-    return
+    nothing
 end
 
 function apply_saturation_scheme!(
     state::State,
     dt::AbstractFloat,
     wkb_mode::Union{Val{:NoWKB}, Val{:SteadyState}},
-)
-    return
+)::Nothing
+    nothing
 end
 
 @ivy function apply_saturation_scheme!(
     state::State,
     dt::AbstractFloat,
     wkb_mode::Union{Val{:SingleColumn}, Val{:MultiColumn}},
-)
+)::Nothing
     (; domain, grid) = state
     (; nray, rays, diffusion) = state.wkb
     (; x_size, y_size) = state.namelists.domain
-    (; use_saturation, saturation_threshold) = state.namelists.wkb
+    (; use_saturation, saturation_violated_message, saturation_threshold) =
+        state.namelists.wkb
     (; i0, i1, j0, j1, k0, k1) = state.domain
     (; lx, ly, dx, dy, zc) = state.grid
 
     if !use_saturation
-        return
+        return nothing
     end
 
     for k in k0:k1, j in j0:j1, i in i0:i1
@@ -121,25 +122,25 @@ end
                 max(0, 1 - dt * 2 * kappa * (wnrk^2 + wnrl^2 + wnrm^2))
         end
 
-        # Compute the saturation integrals again for diagnostics.
-        (mb2, mb2k2) = compute_saturation_integrals(state, i, j, k)
-
         # Check if saturation is violated.
-        n2r = interpolate_stratification(zc[i, j, k], state, N2())
-        if mb2 - saturation_threshold^2 * n2r^2 >
-           1.0E-3 * saturation_threshold^2 * n2r^2
-            println("Saturation violated at (i, j, k) = ", (i, j, k))
-            println("mb2 = ", mb2)
-            println(
-                "saturation_threshold^2 * n2r^2 = ",
-                saturation_threshold^2 * n2r^2,
-            )
-            println("")
+        if saturation_violated_message
+            (mb2, mb2k2) = compute_saturation_integrals(state, i, j, k)
+            n2r = interpolate_stratification(zc[i, j, k], state, N2())
+            if mb2 - saturation_threshold^2 * n2r^2 >
+               1.0E-3 * saturation_threshold^2 * n2r^2
+                println("Saturation violated at (i, j, k) = ", (i, j, k))
+                println("mb2 = ", mb2)
+                println(
+                    "saturation_threshold^2 * n2r^2 = ",
+                    saturation_threshold^2 * n2r^2,
+                )
+                println("")
+            end
         end
     end
 
     # Remove rays with zero wave-action density.
     remove_rays!(state)
 
-    return
+    nothing
 end
