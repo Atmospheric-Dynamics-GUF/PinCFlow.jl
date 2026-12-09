@@ -15,7 +15,7 @@ Add a contour plot to `figure` using the data in `input`.
 
   - [`PinCFlow.symmetric_contours`](@ref)
 
-  - [`PinCFlowMakieExt.tick_indices`](@ref)
+  - [`PinCFlowMakieExt.symmetric_step_range`](@ref)
 """
 function add_contour_plot! end
 
@@ -65,7 +65,7 @@ function add_contour_plot! end
         label,
         limits = (levels[1], levels[end]),
         tickformat = color_tick_format,
-        ticks = levels[tick_indices(levels)],
+        ticks = levels[symmetric_step_range(levels)],
     )
     xlims!(xmin, xmax)
     ylims!(ymin, ymax)
