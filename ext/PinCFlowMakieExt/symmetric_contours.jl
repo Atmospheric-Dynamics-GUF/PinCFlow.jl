@@ -39,14 +39,17 @@ symmetric_contours
     colormap = to_colormap(colormap_name)
     (number - 1) % 2 != length(colormap) % 2 && (number += 1)
 
+    # Set the precision.
+    precision = 10.0^(-digits)
+
     # Add a tiny bit of noise if necessary.
     if minimum == maximum
-        minimum -= eps(minimum)
-        maximum += eps(maximum)
+        minimum -= precision
+        maximum += precision
     elseif minimum == 0
-        minimum -= eps(minimum)
+        minimum -= precision
     elseif maximum == 0
-        maximum += eps(maximum)
+        maximum += precision
     end
 
     # Determine the center.
@@ -56,26 +59,31 @@ symmetric_contours
         center = 0.0
     end
 
-    # Determine the number of levels to the left and to the right.
-    left_number =
+    # Determine the lower and upper level counts.
+    lower_count =
         round(
             (center - minimum) / (maximum - minimum) * (number - 1) -
             ((number - 1) % 2) / 2,
         ) + ((number - 1) % 2) / 2
-    right_number = number - 1 - left_number
+    upper_count = number - 1 - lower_count
 
     # Calculate the increment.
-    increment = max(
-        ceil((center - minimum) / left_number; digits),
-        ceil((maximum - center) / right_number; digits),
+    increment = 0.0
+    lower_count > 0 && (
+        increment =
+            max(increment, ceil((center - minimum) / lower_count; digits))
+    )
+    upper_count > 0 && (
+        increment =
+            max(increment, ceil((maximum - center) / upper_count; digits))
     )
     (number - 1) % 2 != 0 &&
         increment / 2 != round(increment / 2; digits) &&
-        (increment += 10.0^(-digits))
+        (increment += precision)
 
     # Set the levels.
-    minimum = center - left_number * increment
-    maximum = center + right_number * increment
+    minimum = center - lower_count * increment
+    maximum = center + upper_count * increment
     levels = round.(LinRange(minimum, maximum, number); digits)
 
     # Determine the indices for the colormap.
