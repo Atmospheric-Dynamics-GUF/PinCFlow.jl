@@ -35,9 +35,14 @@ symmetric_contours
     number::Integer = 10,
 )::Tuple{<:AbstractVector{<:Real}, <:Any}
 
-    # Get the colormap and adjust the number of levels if necessary.
+    # Get the colormap and its length.
     colormap = to_colormap(colormap_name)
-    (number - 1) % 2 != length(colormap) % 2 && (number += 1)
+    colormap_length = length(colormap)
+
+    # Check if the chosen number works for the chosen colormap.
+    colormap_length % 2 != (number - 1) % 2 && error(
+        "An $(colormap_length % 2 == 0 ? :even : :odd) colormap requires an $(colormap_length % 2 == 0 ? :odd : :even) number!",
+    )
 
     # Set the precision.
     precision = 10.0^(-digits)
@@ -89,7 +94,7 @@ symmetric_contours
     # Determine the indices for the colormap.
     midpoints = levels[1:(number - 1)] .+ (levels[2] .- levels[1]) ./ 2
     peak = max(abs(levels[1]), abs(levels[end]))
-    indices = ceil.(Int, (1 .+ midpoints ./ peak) .* length(colormap) ./ 2)
+    indices = ceil.(Int, (1 .+ midpoints ./ peak) .* colormap_length ./ 2)
 
     (levels, cgrad(colormap[indices]; categorical = true))
 end
