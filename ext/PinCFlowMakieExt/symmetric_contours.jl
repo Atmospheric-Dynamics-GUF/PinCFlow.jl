@@ -91,5 +91,5 @@ symmetric_contours
     peak = max(abs(levels[1]), abs(levels[end]))
     indices = ceil.(Int, (1 .+ midpoints ./ peak) .* length(colormap) ./ 2)
 
-    (levels, colormap[indices])
+    (levels, cgrad(colormap[indices]; categorical = true))
 end
