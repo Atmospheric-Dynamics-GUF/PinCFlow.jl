@@ -61,7 +61,7 @@ function add_contour_plot! end
     tightlimits!(axis)
     Colorbar(
         figure[row, columns[2]];
-        colormap = cgrad(colormap; categorical = true),
+        colormap,
         label,
         limits = (levels[1], levels[end]),
         tickformat = color_tick_format,

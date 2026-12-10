@@ -66,14 +66,14 @@ function add_scatter_plot! end
         x[mask][sorted],
         y[mask][sorted];
         color = phi[mask][sorted],
-        colormap = cgrad(colormap; categorical = true),
+        colormap,
         marker = Rect,
         markersize = collect(zip(dx[mask][sorted], dy[mask][sorted])),
         markerspace = :data,
     )
     Colorbar(
         figure[row, columns[2]];
-        colormap = cgrad(colormap; categorical = true),
+        colormap,
         label,
         limits = (levels[1], levels[end]),
         tickformat = color_tick_format,
