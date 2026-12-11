@@ -41,7 +41,7 @@ function wkb_mountain_wave(;
     h0 = 300
     l0 = 5000
     rl = 10
-    rh = 2
+    th = 300
 
     lx = 200000
     ly = 200000
@@ -52,6 +52,16 @@ function wkb_mountain_wave(;
     dzr = lz / 10
     alpharmax = 0.0179
 
+    resolved_topography =
+        (x, y, t) ->
+            x^2 + y^2 <= (rl * l0)^2 ?
+            h0 / 4 *
+            (1 + cos(pi / (rl * l0) * sqrt(x^2 + y^2))) *
+            min(1, max(eps(), t / th)) : 0.0
+
+    unresolved_topography =
+        (alpha, x, y, t) -> (pi / l0, 0.0, resolved_topography(x, y, t))
+
     atmosphere = AtmosphereNamelist(;
         coriolis_frequency = 0.0,
         initial_u = (x, y, z) -> 10.0,
@@ -60,17 +70,10 @@ function wkb_mountain_wave(;
     domain = DomainNamelist(; lx, ly, lz, npx, npy, npz, x_size, y_size, z_size)
 
     grid = GridNamelist(;
-        resolved_topography = (x, y) ->
-            x^2 + y^2 <= (rl * l0)^2 ?
-            h0 / 2 * (1 + cos(pi / (rl * l0) * sqrt(x^2 + y^2))) * rh /
-            (rh + 1) : 0.0,
-        unresolved_topography = (alpha, x, y) ->
-            x^2 + y^2 <= (rl * l0)^2 ?
-            (
-                pi / l0,
-                0.0,
-                h0 / 2 * (1 + cos(pi / (rl * l0) * sqrt(x^2 + y^2))) / (rh + 1),
-            ) : (0.0, 0.0, 0.0),
+        resolved_topography,
+        unresolved_topography,
+        unresolved_peaks = (x, y, t) ->
+            resolved_topography(x, y, t) + unresolved_topography(1, x, y, t)[3],
     )
 
     output = OutputNamelist(;
@@ -103,7 +106,7 @@ function wkb_mountain_wave(;
         plot_output(
             plot_file,
             output_file,
-            (:uw, 0.5, 0.5, 0.25, 2);
+            (:uw, 0.5, 0.5, 0.125, 2);
             display_figure,
             time_unit = :min,
         )

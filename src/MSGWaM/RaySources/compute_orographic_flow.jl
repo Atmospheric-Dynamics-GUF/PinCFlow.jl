@@ -29,7 +29,7 @@ compute_orographic_flow(
 )::NTuple{4, <:AbstractFloat}
 ```
 
-Return the values of ``\\left(\\bar{\\rho}, N^2, u_{\\mathrm{b}}, v_{\\mathrm{b}}\\right)`` in the layer containing the summit, which is assumed to be at ``h_\\mathrm{b} + \\Delta h`` (with ``\\Delta h`` computed by `compute_elevation_difference`).
+Return the values of ``\\left(\\bar{\\rho}, N^2, u_{\\mathrm{b}}, v_{\\mathrm{b}}\\right)`` in the layer containing the highest local peak ``hmax`` (`state.grid.hmax[i, j]`).
 
 ```julia
 compute_orographic_flow(
@@ -40,7 +40,7 @@ compute_orographic_flow(
 )::NTuple{4, <:AbstractFloat}
 ```
 
-Return the averages of ``\\left(\\bar{\\rho}, N^2, u_{\\mathrm{b}}, v_{\\mathrm{b}}\\right)`` between the surface and the upper edge of that layer which contains the summit.
+Return the averages of ``\\left(\\bar{\\rho}, N^2, u_{\\mathrm{b}}, v_{\\mathrm{b}}\\right)`` between the surface and the upper edge of that layer which contains the highest local peak.
 
 # Arguments
 
@@ -54,9 +54,7 @@ Return the averages of ``\\left(\\bar{\\rho}, N^2, u_{\\mathrm{b}}, v_{\\mathrm{
 
 # See also
 
-  - [`PinCFlow.MSGWaM.BlockedLayer.compute_elevation_difference`](@ref)
-
-  - [`PinCFlow.MSGWaM.Interpolation.get_next_half_level`](@ref)
+  - [`PinCFlow.MSGWaM.Interpolation.get_half_levels`](@ref)
 """
 function compute_orographic_flow end
 
@@ -102,12 +100,11 @@ end
     j::Integer,
 )::NTuple{4, <:AbstractFloat}
     (; k0) = state.domain
-    (; hb) = state.grid
+    (; hmax) = state.grid
     (; rhobar, n2) = state.atmosphere
     (; u, v) = state.variables.predictands
 
-    deltah = compute_elevation_difference(state, i, j)
-    k = get_next_half_level(i, j, hb[i, j] + deltah, state)
+    k = get_half_levels(i, j, hmax[i, j], state)[2]
 
     rhoh = rhobar[i, j, k]
     n2h = n2[i, j, k]
@@ -124,11 +121,9 @@ end
     j::Integer,
 )::NTuple{4, <:AbstractFloat}
     (; k0, k1) = state.domain
-    (; jac, dz, zctilde, hb) = state.grid
+    (; jac, dz, zctilde, hmax) = state.grid
     (; rhobar, n2) = state.atmosphere
     (; u, v) = state.variables.predictands
-
-    deltah = compute_elevation_difference(state, i, j)
 
     dzh = 0.0
     rhoh = 0.0
@@ -141,7 +136,7 @@ end
         n2h += n2[i, j, k] * jac[i, j, k] * dz
         uh += (u[i, j, k] + u[i - 1, j, k]) / 2 * jac[i, j, k] * dz
         vh += (v[i, j, k] + v[i, j - 1, k]) / 2 * jac[i, j, k] * dz
-        if zctilde[i, j, k] > hb[i, j] + deltah
+        if zctilde[i, j, k] > hmax[i, j]
             break
         end
     end

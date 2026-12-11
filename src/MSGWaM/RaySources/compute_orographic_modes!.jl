@@ -48,7 +48,7 @@ For `state.namelists.wkb.elastic_mode_selection == true`, `apply_elastic_mode_se
 
 # See also
 
-  - [`PinCFlow.MSGWaM.BlockedLayer.compute_orographic_flow`](@ref)
+  - [`PinCFlow.MSGWaM.RaySources.compute_orographic_flow`](@ref)
 
   - [`PinCFlow.MSGWaM.BlockedLayer.compute_blocked_layer!`](@ref)
 
@@ -81,7 +81,7 @@ function compute_orographic_modes! end
         k = k0 - 1
 
         # Iterate over wave modes.
-        for alpha in 1:wave_modes
+        @fuse for alpha in 1:wave_modes
 
             # Get the zonal and meridional wavenumbers.
             kw = kh[alpha, i, j]
