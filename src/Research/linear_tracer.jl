@@ -5,10 +5,10 @@ function linear_tracer(;
     npy::Integer = 1,
     npz::Integer = 1,
     output_file::AbstractString = "linear_tracer.h5",
-    x_size::Integer = 214,
+    x_size::Integer = 216,
     y_size::Integer = 16,
     z_size::Integer = 200,
-    a0::AbstractFloat = 1.0,
+    a0::AbstractFloat = 0.5,
 )
     lx = 4000.0e3
     ly = 300.0e3
@@ -21,10 +21,10 @@ function linear_tracer(;
         a0 = a0,
         x0 = 0.0,
         y0 = 0.0,
-        z0 = 1000.0e3,
-        rx = lx / 2,
+        z0 = 15.0e3,
+        rx = 1000.0e3,
         ry = 0.0,
-        rz = 5.0e3,
+        rz = 10.0e3,
     )
 
     model = :Boussinesq
@@ -82,16 +82,19 @@ function linear_tracer(;
             what(state, parameters, x, y, z) *
             exp(1im * phi(parameters, x, y, z)),
         ),
+        kinematic_viscosity = 0.0,
     )
 
     output = OutputNamelist(;
         output_file,
-        output_interval = 3600.0,
-        output_variables = [:u, :v, :w, :rhop],
-        tmax = 3600.0 * 25,
+        output_interval = 36.0,
+        output_variables = [:u, :v, :w, :rhop, :phichi],
+        tmax = 360.0,
     )
 
     alpha = 1.0
+
+    discretization = DiscretizationNamelist(; dtmax = 36.0)
 
     tracer = TracerNamelist(;
         tracer_setup = :TracerOn,
@@ -99,13 +102,23 @@ function linear_tracer(;
         initial_chi = (x, y, z) -> real(
             -1im / omega(state, parameters, x, y, z) *
             alpha *
-            what(state, parameters, x, y, z),
+            what(state, parameters, x, y, z) *
+            exp(1im * phi(parameters, x, y, z)),
         ),
     )
 
     turbulence = TurbulenceNamelist(; turbulence_scheme = :NoTurbulence)
 
-    integrate(Namelists(; atmosphere, domain, output, tracer, turbulence))
+    integrate(
+        Namelists(;
+            atmosphere,
+            domain,
+            output,
+            tracer,
+            turbulence,
+            discretization,
+        ),
+    )
 
     return
 end
