@@ -646,7 +646,6 @@ end
     nothing
 end
 
-
 @ivy function smoothing!(
     output::Union{AbstractArray{T, 3}, AbstractArray{Complex{T}, 3}},
     state::State,

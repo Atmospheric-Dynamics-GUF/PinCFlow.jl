@@ -153,7 +153,8 @@ end
         end
 
         dchiw0 =
-            (wchi0[i, j, k + 1] - wchi0[i, j, k - 1]) / (2.0 * jac[i, j, k] * dz)
+            (wchi0[i, j, k + 1] - wchi0[i, j, k - 1]) /
+            (2.0 * jac[i, j, k] * dz)
 
         dchidt0[i, j, k] =
             -(rho[i, j, k] + rhobar[i, j, k]) / rhobar[i, j, k] *
