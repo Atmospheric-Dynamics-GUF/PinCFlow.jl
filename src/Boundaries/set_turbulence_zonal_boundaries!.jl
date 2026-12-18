@@ -148,6 +148,7 @@ function set_turbulence_zonal_boundaries!(
         convectiveq1,
         convectiveq2,
         buoyancyq1,
+        buoyancyq0,
     ) = state.turbulence.turbulencewkbtendencies
     (; gw_coupling) = state.namelists.turbulence
 
@@ -158,6 +159,7 @@ function set_turbulence_zonal_boundaries!(
     set_zonal_boundaries_of_field!(dtkedt0, namelists, domain)
     set_zonal_boundaries_of_field!(shearq2, namelists, domain)
     set_zonal_boundaries_of_field!(buoyancyq1, namelists, domain)
+    set_zonal_boundaries_of_field!(buoyancyq0, namelists, domain)
 
     if turbulence_scheme === Val(:TTEScheme)
         set_zonal_boundaries_of_field!(dtapedt0, namelists, domain)

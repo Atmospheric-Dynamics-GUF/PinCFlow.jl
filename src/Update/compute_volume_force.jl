@@ -320,11 +320,18 @@ end
 
     dbdz = (bu - bd) / (jac[i, j, k] * 2.0 * dz)
 
-    buoyancy =
-        -turbulence_diffusion_coefficient(state, i, j, k, KH()) *
-        (n2[i, j, k] + dbdz)
+    if wkb_mode === :NoWKB
+        buoyancy =
+            -turbulence_diffusion_coefficient(state, i, j, k, KH()) *
+            (n2[i, j, k] + dbdz)
 
-    buoyancy_production[i, j, k] = buoyancy
+        buoyancy_production[i, j, k] = buoyancy
+    else
+        buoyancy =
+            -turbulence_diffusion_coefficient(state, i, j, k, KH()) * dbdz
+
+        buoyancy_production[i, j, k] = buoyancy
+    end
 
     if gw_coupling
         @dispatch_wkb_mode dtkedt =
@@ -344,17 +351,17 @@ end
     variable::TKE,
     wkb_mode::Union{Val{:SteadyState}, Val{:SingleColumn}, Val{:MultiColumn}},
 )::AbstractFloat
-    (; dtkedt0, shearq2, buoyancyq1, epsilon1) =
+    (; dtkedt0, shearq2, buoyancyq1, buoyancyq0, epsilon1) =
         state.turbulence.turbulencewkbtendencies
     (; gw_shear) = state.turbulence.turbulencewkbintegrals
 
     dtkedt =
-        turbulence_diffusion_coefficient(state, i, j, k, KM()) *
+    #turbulence_diffusion_coefficient(state, i, j, k, KM()) *
         gw_shear[i, j, k]
 
     dtkedt0[i, j, k] = dtkedt
 
-    dtkedt + shearq2[i, j, k] + buoyancyq1[i, j, k] - epsilon1[i, j, k]
+    dtkedt + shearq2[i, j, k] + buoyancyq1[i, j, k] + buoyancyq0[i, j, k] - epsilon1[i, j, k]
 end
 
 @ivy function compute_volume_force(
@@ -378,14 +385,20 @@ end
     dbdz = (bu - bd) / (jac[i, j, k] * 2.0 * dz)
 
     convective =
-        turbulence_diffusion_coefficient(state, i, j, k, KH()) * dbdz /
-        n2[i, j, k] * (n2[i, j, k] + dbdz)
+            turbulence_diffusion_coefficient(state, i, j, k, KH()) * dbdz /
+            n2[i, j, k] * (n2[i, j, k] + dbdz)
 
     convective_production[i, j, k] = convective
 
-    buoyancy =
-        -turbulence_diffusion_coefficient(state, i, j, k, KH()) *
-        (n2[i, j, k] + dbdz)
+    if wkb_mode === :NoWKB
+        
+        buoyancy =
+            -turbulence_diffusion_coefficient(state, i, j, k, KH()) *
+            (n2[i, j, k] + dbdz)
+    else
+        buoyancy =
+            -turbulence_diffusion_coefficient(state, i, j, k, KH()) * dbdz
+    end
 
     if gw_coupling
         @dispatch_wkb_mode dtapedt =
@@ -405,15 +418,15 @@ end
     variable::TAPE,
     wkb_mode::Union{Val{:SteadyState}, Val{:SingleColumn}, Val{:MultiColumn}},
 )::AbstractFloat
-    (; dtapedt0, convectiveq2) =
+    (; dtapedt0, convectiveq2, buoyancyq0) =
         state.turbulence.turbulencewkbtendencies
     (; gw_convective) = state.turbulence.turbulencewkbintegrals
 
     dtapedt =
-        turbulence_diffusion_coefficient(state, i, j, k, KH()) *
+    #turbulence_diffusion_coefficient(state, i, j, k, KH()) *
         gw_convective[i, j, k]
 
     dtapedt0[i, j, k] = dtapedt
 
-    dtapedt + convectiveq2[i, j, k]
+    dtapedt + convectiveq2[i, j, k] - buoyancyq0[i, j, k]
 end

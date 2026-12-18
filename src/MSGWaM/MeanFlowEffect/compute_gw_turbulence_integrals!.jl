@@ -83,8 +83,15 @@ end
 )::Nothing
     (; rhobar) = state.atmosphere
     (; gw_shear, gw_convective) = state.turbulence.turbulencewkbintegrals
-    (; shearq2, convectiveq1, convectiveq2, buoyancyq1, epsilon1, delta2) =
-        state.turbulence.turbulencewkbtendencies
+    (;
+        shearq2,
+        convectiveq1,
+        convectiveq2,
+        buoyancyq0,
+        buoyancyq1,
+        epsilon1,
+        delta2,
+    ) = state.turbulence.turbulencewkbtendencies
     (; gw_coupling) = state.namelists.turbulence
     (;
         fc,
@@ -111,16 +118,15 @@ end
         return nothing
     end
 
-    gw_shear[iray, jray, kray] +=
-        mr^4 * wadr / rhobar[iray, jray, kray] * (fc^2 + omir^2) /
-        (omir * (kr^2 + lr^2 + mr^2))
-
     (q0r, q1r, q2r) = compute_turbulent_velocity(state, r, i, j, k)
 
-    q0[iray, jray, kray] += q0r * factor
+    # gw_shear[iray, jray, kray] +=
+    #     lv * real(q0r) * mr^4 * wadr / rhobar[iray, jray, kray] *
+    #     (fc^2 + omir^2) / (omir * (kr^2 + lr^2 + mr^2))
 
     bamp = sqrt(
-        dklm * dens / rhobar[iray, jray, kray] * 2 * n2r^2 * (kr^2 + lr^2) / (omir * (kr^2 + lr^2 + mr^2)),
+        dklm * dens / rhobar[iray, jray, kray] * 2 * n2r^2 * (kr^2 + lr^2) /
+        (omir * (kr^2 + lr^2 + mr^2)),
     )
     uamp =
         1im / mr / n2r * (omir^2 - n2r) / (omir^2 - fc^2) *
@@ -130,20 +136,29 @@ end
         1im / mr / n2r * (omir^2 - n2r) / (omir^2 - fc^2) *
         (lr * omir - 1im * kr * fc) *
         bamp
+    wamp = 1im * omir / n2r * bamp
+
+    gw_shear[iray, jray, kray] +=
+        lv * real(q0r) * mr^2 / 2 *
+        (abs(uamp)^2 + abs(vamp)^2 + abs(wamp)^2) *
+        factor
+
     shearq2[iray, jray, kray] -=
         lv * mr^2 / 4 * real(conj(q2r) * (uamp * uamp + vamp * vamp)) * factor
 
     buoyancyq1[iray, jray, kray] -=
         lb * mr / 2 * real(1im * bamp * conj(q1r)) * factor
 
-    k1 = 0.5 * (q0r * q1r + 0.2 * q2r * conj(q1r))
+    buoyancyq0[iray, jray, kray] -= lb * n2r * real(q0r) * factor
+
+    k1 = 0.5 * (q0r * q1r + 0.5 * q2r * conj(q1r))
     k2 = 0.5 * q0r * q2r
 
-    epsilon1[iray, jray, kray] += 1 / ld * (real(k1 * conj(q1r) + real(k2 * conj(q2r)))) * factor
+    epsilon1[iray, jray, kray] += 1 / ld * (real(k1 * conj(q1r)) + real(k2 * conj(q2r))) * factor
 
     if turbulence_scheme === Val(:TTEScheme)
         gw_convective[iray, jray, kray] +=
-            1 / 2 * mr^2 / n2r * abs(bamp)^2 * factor
+            lb * real(q0r) / 2 * mr^2 / n2r * abs(bamp)^2 * factor
 
         convectiveq1[iray, jray, kray] +=
             lb * mr / 2 * real(1im * bamp * conj(q1r)) * factor

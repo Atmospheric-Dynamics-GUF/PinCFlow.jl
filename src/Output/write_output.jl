@@ -541,6 +541,18 @@ function write_output end
                             kk,
                         ] .* uref .^ 2 ./ tref
                 end
+                if :buoyancyq0 in output_variables
+                    HDF5.set_extent_dims(
+                        file["buoyancyq0"],
+                        (x_size, y_size, z_size, iout),
+                    )
+                    file["buoyancyq0"][iid, jjd, kkd, iout] =
+                        state.turbulence.turbulencewkbtendencies.buoyancyq0[
+                            ii,
+                            jj,
+                            kk,
+                        ] .* uref .^ 2 ./ tref
+                end
             end
         end
 

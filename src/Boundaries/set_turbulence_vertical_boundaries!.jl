@@ -232,6 +232,7 @@ function set_turbulence_vertical_boundaries!(
         convectiveq1,
         convectiveq2,
         buoyancyq1,
+        buoyancyq0,
     ) = state.turbulence.turbulencewkbtendencies
 
     if !gw_coupling
@@ -241,6 +242,7 @@ function set_turbulence_vertical_boundaries!(
     set_vertical_boundaries_of_field!(dtkedt0, namelists, domain)
     set_vertical_boundaries_of_field!(shearq2, namelists, domain)
     set_vertical_boundaries_of_field!(buoyancyq1, namelists, domain)
+    set_vertical_boundaries_of_field!(buoyancyq0, namelists, domain)
 
     if turbulence_scheme === Val(:TTEScheme)
         set_vertical_boundaries_of_field!(dtapedt0, namelists, domain)

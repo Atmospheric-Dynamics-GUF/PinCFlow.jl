@@ -121,7 +121,8 @@ function apply_turbulent_damping! end
 
     gammas =
         mr^2 *
-        sqrt(2 * tke[i, j, k] / (rho[i, j, k] + rhobar[i, j, k])) *
+        real(q0r) *
+        #sqrt(2 * tke[i, j, k] / (rho[i, j, k] + rhobar[i, j, k])) *
         (lv * (1 - delta) + lb * delta)
 
     gammaw =
