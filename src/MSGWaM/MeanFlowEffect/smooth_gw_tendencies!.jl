@@ -541,7 +541,6 @@ function smooth_gw_tendencies!(
     (;
         dtkedt0,
         dtapedt0,
-        shearq0,
         shearq2,
         convectiveq1,
         convectiveq2,
@@ -552,25 +551,21 @@ function smooth_gw_tendencies!(
     @dispatch_filter_type if x_size == y_size == 1
         smooth_gw_tendencies!(dtkedt0, state, Val(filter_type), Z())
         smooth_gw_tendencies!(gw_shear, state, Val(filter_type), Z())
-        smooth_gw_tendencies!(shearq0, state, Val(filter_type), Z())
         smooth_gw_tendencies!(shearq2, state, Val(filter_type), Z())
         smooth_gw_tendencies!(buoyancyq1, state, Val(filter_type), Z())
     elseif x_size == 1
         smooth_gw_tendencies!(dtkedt0, state, Val(filter_type), YZ())
         smooth_gw_tendencies!(gw_shear, state, Val(filter_type), YZ())
-        smooth_gw_tendencies!(shearq0, state, Val(filter_type), YZ())
         smooth_gw_tendencies!(shearq2, state, Val(filter_type), YZ())
         smooth_gw_tendencies!(buoyancyq1, state, Val(filter_type), YZ())
     elseif y_size == 1
         smooth_gw_tendencies!(dtkedt0, state, Val(filter_type), XZ())
         smooth_gw_tendencies!(gw_shear, state, Val(filter_type), XZ())
-        smooth_gw_tendencies!(shearq0, state, Val(filter_type), XZ())
         smooth_gw_tendencies!(shearq2, state, Val(filter_type), XZ())
         smooth_gw_tendencies!(buoyancyq1, state, Val(filter_type), XZ())
     else
         smooth_gw_tendencies!(dtkedt0, state, Val(filter_type), XYZ())
         smooth_gw_tendencies!(gw_shear, state, Val(filter_type), XYZ())
-        smooth_gw_tendencies!(shearq0, state, Val(filter_type), XYZ())
         smooth_gw_tendencies!(shearq2, state, Val(filter_type), XYZ())
         smooth_gw_tendencies!(buoyancyq1, state, Val(filter_type), XYZ())
     end

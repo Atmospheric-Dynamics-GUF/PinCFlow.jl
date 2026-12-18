@@ -143,7 +143,6 @@ function set_turbulence_meridional_boundaries!(
     (; namelists, domain) = state
     (;
         dtkedt0,
-        shearq0,
         shearq2,
         dtapedt0,
         convectiveq1,
@@ -157,7 +156,6 @@ function set_turbulence_meridional_boundaries!(
     end
 
     set_meridional_boundaries_of_field!(dtkedt0, namelists, domain)
-    set_meridional_boundaries_of_field!(shearq0, namelists, domain)
     set_meridional_boundaries_of_field!(shearq2, namelists, domain)
     set_meridional_boundaries_of_field!(buoyancyq1, namelists, domain)
 

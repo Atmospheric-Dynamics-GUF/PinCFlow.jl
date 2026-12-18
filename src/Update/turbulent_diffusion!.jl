@@ -649,8 +649,71 @@ function turbulent_diffusion!(
     state::State,
     dt::AbstractFloat,
     variable::Theta,
-    model::Union{Val{:PseudoIncompressible}, Val{:Boussinesq}},
+    model::Val{:PseudoIncompressible},
 )::Nothing
+    nothing
+end
+
+@ivy function turbulent_diffusion!(
+    state::State,
+    dt::AbstractFloat,
+    variable::Theta,
+    model::Val{:Boussinesq},
+)::Nothing
+    (; rhop) = state.variables.predictands
+    (; i0, i1, j0, j1, k0, k1) = state.domain
+    (; jac, dz) = state.grid
+    (; ath, bth, cth, fth) = state.variables.auxiliaries
+    (; rhobar) = state.atmosphere
+
+    dtdz2 = dt / (2.0 * dz^2.0)
+
+    reset_thomas!(state)
+
+    for k in k0:k1, j in j0:j1, i in i0:i1
+        khd =
+            (
+                jac[i, j, k - 1] * (
+                    turbulence_diffusion_coefficient(state, i, j, k, KH()) /
+                    jac[i, j, k]
+                ) +
+                jac[i, j, k] * (
+                    turbulence_diffusion_coefficient(state, i, j, k - 1, KH()) /
+                    jac[i, j, k - 1]
+                )
+            ) / (jac[i, j, k - 1] + jac[i, j, k])
+        khu =
+            (
+                jac[i, j, k + 1] * (
+                    turbulence_diffusion_coefficient(state, i, j, k, KH()) /
+                    jac[i, j, k]
+                ) +
+                jac[i, j, k] * (
+                    turbulence_diffusion_coefficient(state, i, j, k + 1, KH()) /
+                    jac[i, j, k + 1]
+                )
+            ) / (jac[i, j, k + 1] + jac[i, j, k])
+
+        ith = i - i0 + 1
+        jth = j - j0 + 1
+        kth = k - k0 + 1
+
+        ath[ith, jth, kth] = -dtdz2 / jac[i, j, k] * khd
+        bth[ith, jth, kth] =
+            1 + dtdz2 / jac[i, j, k] * khu + dtdz2 / jac[i, j, k] * khd
+        cth[ith, jth, kth] = -dtdz2 / jac[i, j, k] * khu
+
+        fth[ith, jth, kth] =
+            (1 - dtdz2 / jac[i, j, k] * khu - dtdz2 / jac[i, j, k] * khd) *
+            rhop[i, j, k] +
+            dtdz2 / jac[i, j, k] * khu * rhop[i, j, k + 1] +
+            dtdz2 / jac[i, j, k] * khd * rhop[i, j, k - 1]
+    end
+
+    thomas_algorithm!(state)
+
+    rhop[i0:i1, j0:j1, k0:k1] .= fth
+
     nothing
 end
 

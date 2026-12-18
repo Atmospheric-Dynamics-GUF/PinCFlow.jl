@@ -63,12 +63,13 @@ Construct a `TurbulenceWKBTendencies` instance with zero-initialized arrays if `
 """
 struct TurbulenceWKBTendencies{A <: AbstractArray{<:AbstractFloat, 3}}
     dtkedt0::A
-    shearq0::A
     shearq2::A
     buoyancyq1::A
+    epsilon1::A
     dtapedt0::A
     convectiveq1::A
     convectiveq2::A
+    delta2::A
 end
 
 function TurbulenceWKBTendencies(
@@ -101,7 +102,7 @@ function TurbulenceWKBTendencies(
         Val{:MultiColumn},
     },
 )::TurbulenceWKBTendencies
-    TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:7)...)
+    TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:8)...)
 end
 
 function TurbulenceWKBTendencies(
@@ -116,10 +117,10 @@ function TurbulenceWKBTendencies(
     if gw_coupling
         TurbulenceWKBTendencies(
             (zeros(nxx, nyy, nzz) for i in 1:4)...,
-            (zeros(0, 0, 0) for i in 1:3)...,
+            (zeros(0, 0, 0) for i in 1:4)...,
         )
     else
-        TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:7)...)
+        TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:8)...)
     end
 end
 
@@ -133,8 +134,8 @@ function TurbulenceWKBTendencies(
     (; gw_coupling) = namelists.turbulence
 
     if gw_coupling
-        TurbulenceWKBTendencies((zeros(nxx, nyy, nzz) for i in 1:7)...)
+        TurbulenceWKBTendencies((zeros(nxx, nyy, nzz) for i in 1:8)...)
     else
-        TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:7)...)
+        TurbulenceWKBTendencies((zeros(0, 0, 0) for i in 1:8)...)
     end
 end

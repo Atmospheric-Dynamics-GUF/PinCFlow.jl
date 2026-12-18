@@ -227,7 +227,6 @@ function set_turbulence_vertical_boundaries!(
     (; gw_coupling) = namelists.turbulence
     (;
         dtkedt0,
-        shearq0,
         shearq2,
         dtapedt0,
         convectiveq1,
@@ -240,7 +239,6 @@ function set_turbulence_vertical_boundaries!(
     end
 
     set_vertical_boundaries_of_field!(dtkedt0, namelists, domain)
-    set_vertical_boundaries_of_field!(shearq0, namelists, domain)
     set_vertical_boundaries_of_field!(shearq2, namelists, domain)
     set_vertical_boundaries_of_field!(buoyancyq1, namelists, domain)
 

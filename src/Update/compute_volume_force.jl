@@ -344,7 +344,7 @@ end
     variable::TKE,
     wkb_mode::Union{Val{:SteadyState}, Val{:SingleColumn}, Val{:MultiColumn}},
 )::AbstractFloat
-    (; dtkedt0, shearq0, shearq2, buoyancyq1) =
+    (; dtkedt0, shearq2, buoyancyq1, epsilon1) =
         state.turbulence.turbulencewkbtendencies
     (; gw_shear) = state.turbulence.turbulencewkbintegrals
 
@@ -354,7 +354,7 @@ end
 
     dtkedt0[i, j, k] = dtkedt
 
-    dtkedt + shearq2[i, j, k] + buoyancyq1[i, j, k]
+    dtkedt + shearq2[i, j, k] + buoyancyq1[i, j, k] - epsilon1[i, j, k]
 end
 
 @ivy function compute_volume_force(
@@ -405,7 +405,7 @@ end
     variable::TAPE,
     wkb_mode::Union{Val{:SteadyState}, Val{:SingleColumn}, Val{:MultiColumn}},
 )::AbstractFloat
-    (; dtapedt0, convectiveq1, convectiveq2, buoyancyq1) =
+    (; dtapedt0, convectiveq2) =
         state.turbulence.turbulencewkbtendencies
     (; gw_convective) = state.turbulence.turbulencewkbintegrals
 
@@ -415,6 +415,5 @@ end
 
     dtapedt0[i, j, k] = dtapedt
 
-    dtapedt + convectiveq1[i, j, k] + convectiveq2[i, j, k] -
-    buoyancyq1[i, j, k]
+    dtapedt + convectiveq2[i, j, k]
 end

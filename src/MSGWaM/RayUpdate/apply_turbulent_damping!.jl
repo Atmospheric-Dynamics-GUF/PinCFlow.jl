@@ -115,7 +115,7 @@ function apply_turbulent_damping! end
 
     wadr = rays.dens[r, i, j, k] * factor
 
-    (q1r, q2r) = compute_turbulent_velocity(state, r, i, j, k)
+    (q0r, q1r, q2r) = compute_turbulent_velocity(state, r, i, j, k)
 
     delta = n2r * kh2 / (2 * (n2r * kh2 + fc^2 * mr^2))
 
@@ -134,7 +134,7 @@ function apply_turbulent_damping! end
         sqrt(n2r^2 * kh2 / (kh2 + mr^2) * rhob / 2 / abs(omir / wadr)) *
         real(1im * q1r)
 
-    wadr *= 1 - 2 * dt * (gammas + gammaw + gammawp)
+    wadr = wadr / (1 + 2 * dt * (gammas + gammaw + gammawp))
 
     rays.dens[r, i, j, k] = wadr / factor
 

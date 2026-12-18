@@ -88,7 +88,7 @@ end
 )::Nothing
     (; uchi0, vchi0, wchi0) = state.tracer.tracerwkbintegrals
     (; leading_order_impact) = state.namelists.tracer
-    (; i, j, k, fc, kr, lr, mr, wadr, xr, yr, zr, omir) = parameters
+    (; iray, jray, kray, fc, kr, lr, mr, wadr, xr, yr, zr, omir) = parameters
 
     if fc == 0.0 || !leading_order_impact
         return nothing
@@ -100,9 +100,9 @@ end
     dchidy = interpolate_mean_flow(xr, yr, zr, state, DChiDY())
     dchidz = interpolate_mean_flow(xr, yr, zr, state, DChiDZ())
 
-    uchi0[i, j, k] += coeff * (lr * dchidz - mr * dchidy)
-    vchi0[i, j, k] += coeff * (mr * dchidx - kr * dchidz)
-    wchi0[i, j, k] += coeff * (kr * dchidy - lr * dchidx)
+    uchi0[iray, jray, kray] += coeff * (lr * dchidz - mr * dchidy)
+    vchi0[iray, jray, kray] += coeff * (mr * dchidx - kr * dchidz)
+    wchi0[iray, jray, kray] += coeff * (kr * dchidy - lr * dchidx)
 
     nothing
 end
